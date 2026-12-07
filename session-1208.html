@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12/08 重訓基礎動作 × 自我覺察｜激力社群</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wordcloud2.js/1.2.2/wordcloud2.min.js"></script>
+<style>
+:root {
+  --ink: #1a2018; --paper: #f5f7f2;
+  --accent: #3a6b4a; --accent2: #2e5a3c;
+  --warm: #e4ece0; --muted: #677060; --border: #c5d4be;
+  --gold: #7aaa6e;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ink: #e8ede4; --paper: #141a12;
+  --accent: #7aaa6e; --accent2: #9ec98f;
+  --warm: #1e2a1b; --muted: #8a9e82; --border: #2e3d2a;
+  color-scheme: dark;
+}}
+:root[data-theme="dark"] {
+  --ink: #e8ede4; --paper: #141a12;
+  --accent: #7aaa6e; --accent2: #9ec98f;
+  --warm: #1e2a1b; --muted: #8a9e82; --border: #2e3d2a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--paper); color: var(--ink);
+  padding-left: max(16px, env(safe-area-inset-left,0px));
+  padding-right: max(16px, env(safe-area-inset-right,0px));
+  line-height: 1.7;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--accent2); color: #fff;
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px max(20px, env(safe-area-inset-left,0px));
+  font-size: 14px;
+}
+nav a { color: rgba(255,255,255,.75); text-decoration: none; }
+nav a:hover { color: #fff; }
+nav .sep { opacity: .4; }
+nav .current { color: #fff; font-weight: 500; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%);
+  color: #fff; padding: 56px 24px 48px;
+  text-align: center;
+}
+.hero .tag {
+  display: inline-block; background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 20px; padding: 4px 14px;
+  font-size: 12px; letter-spacing: .1em; margin-bottom: 20px;
+}
+.hero h1 { font-family: 'Noto Serif TC', serif; font-size: clamp(22px,5vw,34px); margin-bottom: 12px; }
+.hero .meta { font-size: 14px; opacity: .8; }
+.hero .meta span { margin: 0 8px; }
+
+/* ── SECTION ── */
+.section { max-width: 760px; margin: 0 auto; padding: 48px 0 32px; }
+.section-title {
+  font-family: 'Noto Serif TC', serif; font-size: 20px;
+  color: var(--accent); margin-bottom: 24px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--border);
+}
+
+/* ── FILES ── */
+.file-grid { display: grid; gap: 12px; }
+.file-card {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--warm); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 20px;
+  text-decoration: none; color: var(--ink);
+  transition: border-color .2s, transform .15s;
+}
+.file-card:hover { border-color: var(--accent); transform: translateX(3px); }
+.file-icon {
+  width: 44px; height: 44px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.file-icon.pdf { background: #fde8e8; }
+.file-icon.ppt { background: #fff0e0; }
+.file-info { flex: 1; min-width: 0; }
+.file-name { font-weight: 500; font-size: 15px; margin-bottom: 2px; }
+.file-desc { font-size: 12px; color: var(--muted); }
+.file-dl {
+  font-size: 12px; color: var(--accent); font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ── WORDCLOUD ── */
+.wc-wrap {
+  background: var(--warm); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px;
+}
+.wc-label {
+  font-size: 12px; color: var(--muted); text-align: center;
+  margin-bottom: 16px; letter-spacing: .05em;
+}
+#wc-canvas { display: block; margin: 0 auto; border-radius: 8px; }
+.wc-empty {
+  text-align: center; padding: 48px 0;
+  color: var(--muted); font-size: 14px;
+}
+.wc-count {
+  text-align: center; margin-top: 12px;
+  font-size: 12px; color: var(--muted);
+}
+
+/* ── SLIDO ── */
+.slido-box {
+  background: var(--warm); border: 1px solid var(--border);
+  border-radius: 12px; padding: 28px;
+}
+.slido-q { margin-bottom: 20px; }
+.slido-q .q-label {
+  font-size: 11px; letter-spacing: .1em; color: var(--muted);
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.slido-q .q-text { font-size: 15px; font-weight: 500; }
+.slido-q .q-type {
+  display: inline-block; margin-top: 6px;
+  background: var(--accent); color: #fff;
+  font-size: 11px; padding: 2px 10px; border-radius: 10px;
+}
+.slido-note {
+  font-size: 12px; color: var(--muted); margin-top: 20px;
+  padding-top: 16px; border-top: 1px solid var(--border);
+}
+
+/* ── FORM LINK ── */
+.form-cta {
+  background: var(--accent); color: #fff;
+  border-radius: 12px; padding: 28px;
+  text-align: center;
+}
+.form-cta h3 { font-size: 18px; margin-bottom: 8px; }
+.form-cta p { font-size: 13px; opacity: .85; margin-bottom: 20px; }
+.btn-form {
+  display: inline-block; background: #fff; color: var(--accent2);
+  font-weight: 700; font-size: 15px;
+  padding: 12px 32px; border-radius: 8px;
+  text-decoration: none; transition: transform .15s;
+}
+.btn-form:hover { transform: scale(1.03); }
+
+/* ── BACK ── */
+.back-row { text-align: center; padding: 40px 0 60px; }
+.back-row a {
+  color: var(--muted); text-decoration: none; font-size: 14px;
+}
+.back-row a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">激力社群</a>
+  <span class="sep">›</span>
+  <span class="current">12/08 場次記錄</span>
+</nav>
+
+<div class="hero">
+  <div class="tag">第 1 場</div>
+  <h1>重訓基礎動作 × 自我覺察</h1>
+  <div class="meta">
+    <span>📅 12/08（二）</span>
+    <span>🕛 12:00–13:00</span>
+    <span>📍 1F 松風閣</span>
+    <span>🏋️ 周立德</span>
+  </div>
+</div>
+
+<div style="max-width:760px; margin:0 auto; padding:0 0 20px;">
+
+  <!-- ── 下載資料 ── -->
+  <div class="section">
+    <div class="section-title">📂 本場資料下載</div>
+    <div class="file-grid">
+      <a class="file-card" href="files/1208/為何要深蹲？醫學實證與生理效益.pptx" download>
+        <div class="file-icon ppt">📊</div>
+        <div class="file-info">
+          <div class="file-name">為何要深蹲？醫學實證與生理效益</div>
+          <div class="file-desc">深蹲的科學背景與身體益處</div>
+        </div>
+        <div class="file-dl">↓ PPTX</div>
+      </a>
+      <a class="file-card" href="files/1208/動——重訓動作帶領深蹲.pptx" download>
+        <div class="file-icon ppt">🏋️</div>
+        <div class="file-info">
+          <div class="file-name">動——重訓動作帶領：深蹲</div>
+          <div class="file-desc">動作示範與帶領流程</div>
+        </div>
+        <div class="file-dl">↓ PPTX</div>
+      </a>
+      <a class="file-card" href="files/1208/深蹲前暖身完整指南.pdf" download>
+        <div class="file-icon pdf">📄</div>
+        <div class="file-info">
+          <div class="file-name">深蹲前暖身完整指南（含動作分解圖）</div>
+          <div class="file-desc">暖身動作圖解手冊，可列印帶走</div>
+        </div>
+        <div class="file-dl">↓ PDF</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── 老師的話・文字雲 ── -->
+  <div class="section">
+    <div class="section-title">💬 老師的感受・文字雲</div>
+    <div class="wc-wrap">
+      <div class="wc-label">參與老師填寫的身體感受詞彙，累積即時顯示</div>
+      <canvas id="wc-canvas" width="700" height="320"></canvas>
+      <div class="wc-empty" id="wc-empty" style="display:none">
+        等待老師填寫回饋問卷後自動顯示 ✨
+      </div>
+      <div class="wc-count" id="wc-count"></div>
+    </div>
+  </div>
+
+  <!-- ── Slido 互動設計 ── -->
+  <div class="section">
+    <div class="section-title">🎯 現場互動題目（Slido）</div>
+    <div class="slido-box">
+      <div class="slido-q">
+        <div class="q-label">題目 1</div>
+        <div class="q-text">活動結束後，你的狀態最像哪個？</div>
+        <div>
+          <span class="q-type">投票</span>
+        </div>
+        <div style="margin-top:12px; font-size:13px; color:var(--muted)">
+          選項：通體暢快 ／ 疲憊但值得 ／ 腿軟發現極限 ／ 比來之前放鬆
+        </div>
+      </div>
+      <div class="slido-q">
+        <div class="q-label">題目 2</div>
+        <div class="q-text">做完重訓，你身體現在的感受是一個詞？</div>
+        <div>
+          <span class="q-type">文字雲</span>
+        </div>
+      </div>
+      <div class="slido-q">
+        <div class="q-label">題目 3</div>
+        <div class="q-text">如果把今天的感覺帶回你的課，你會做一件什麼事？</div>
+        <div>
+          <span class="q-type">開放問答</span>
+        </div>
+      </div>
+      <div class="slido-note">
+        🔗 現場由主持人開啟 Slido，投影 QR code，老師用手機掃碼匿名作答
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 課後回饋問卷 ── -->
+  <div class="section">
+    <div class="section-title">📋 課後回饋問卷</div>
+    <div class="form-cta">
+      <h3>填寫活動回饋</h3>
+      <p>約 3–5 分鐘，完全匿名。你的回饋幫助我們改善每一場活動。</p>
+      <a class="btn-form" href="FORM_URL_PLACEHOLDER" target="_blank">立即填寫 →</a>
+    </div>
+  </div>
+
+</div><!-- /max-width -->
+
+<div class="back-row">
+  <a href="index.html">← 回到激力社群首頁</a>
+</div>
+
+<script>
+// ── 文字雲：從 Google Sheet 讀取回饋資料 ──
+// 把下面的 SHEET_ID 換成你的 Google Sheet ID（需設定公開讀取）
+const SHEET_ID = 'YOUR_SHEET_ID_HERE';
+const SHEET_NAME = '1208回饋';  // Sheet 分頁名稱
+
+async function loadWordCloud() {
+  if (SHEET_ID === 'YOUR_SHEET_ID_HERE') {
+    // 還沒設定 Sheet，顯示示範
+    showDemo();
+    return;
+  }
+  try {
+    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(SHEET_NAME)}&tq=select%20C&tqx=out:json`;
+    const res = await fetch(url);
+    const text = await res.text();
+    const json = JSON.parse(text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\)/)[1]);
+    const rows = json.table.rows || [];
+    const words = [];
+    rows.forEach(r => {
+      if (!r.c || !r.c[0] || !r.c[0].v) return;
+      const val = String(r.c[0].v).trim();
+      // 拆成單詞（以空白、逗號、頓號分割）
+      val.split(/[\s,、，]+/).forEach(w => {
+        if (w.length >= 1 && w.length <= 6) words.push(w);
+      });
+    });
+    if (words.length === 0) {
+      document.getElementById('wc-empty').style.display = 'block';
+      document.getElementById('wc-canvas').style.display = 'none';
+      return;
+    }
+    renderCloud(words);
+    document.getElementById('wc-count').textContent = `共 ${rows.length} 位老師填寫`;
+  } catch(e) {
+    showDemo();
+  }
+}
+
+function renderCloud(words) {
+  // 算詞頻
+  const freq = {};
+  words.forEach(w => { freq[w] = (freq[w] || 0) + 1; });
+  const list = Object.entries(freq)
+    .sort((a,b) => b[1]-a[1])
+    .slice(0, 60)
+    .map(([w, n]) => [w, Math.max(14, n * 18)]);
+
+  const canvas = document.getElementById('wc-canvas');
+  const w = Math.min(700, window.innerWidth - 48);
+  canvas.width = w; canvas.height = Math.round(w * 0.46);
+  canvas.style.display = 'block';
+  document.getElementById('wc-empty').style.display = 'none';
+
+  WordCloud(canvas, {
+    list,
+    gridSize: 8,
+    weightFactor: 1,
+    fontFamily: 'Noto Sans TC, sans-serif',
+    color: () => {
+      const palette = ['#3a6b4a','#2e5a3c','#5c8f6b','#7aaa6e','#9ec98f','#4a7a5a'];
+      return palette[Math.floor(Math.random() * palette.length)];
+    },
+    backgroundColor: 'transparent',
+    rotateRatio: 0.3,
+    minSize: 10,
+  });
+}
+
+function showDemo() {
+  // 示範資料（活動當天會換成真實資料）
+  const demo = ['疲憊','通暢','腿軟','放鬆','充實','燃燒','痠','清爽','好累','有感','溫暖','痛快','沉穩','有力','輕鬆','滿足','喘','撐過去','流汗','穩'];
+  renderCloud(demo.flatMap(w => Array(Math.ceil(Math.random()*5)).fill(w)));
+  document.getElementById('wc-count').textContent = '（示範畫面，活動後更新為真實回饋）';
+}
+
+loadWordCloud();
+</script>
+
+</body>
+</html>

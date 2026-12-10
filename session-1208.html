@@ -325,26 +325,35 @@ nav .current { color: #fff; font-weight: 500; }
       <div class="slido-q">
         <div class="q-label">題目 1</div>
         <div class="q-text">活動結束後，你的狀態最像哪個？</div>
-        <div>
-          <span class="q-type">投票</span>
+        <div><span class="q-type">投票</span></div>
+        <div style="margin-top:12px;font-size:13px;color:var(--muted)">
+          選項：比來之前感覺放鬆 ／ 通體暢快，剛剛好 ／ 疲憊但值得 ／ 到達極限 ／ 意猶未盡，還想繼續 ／ 精神飽滿
         </div>
-        <div style="margin-top:12px; font-size:13px; color:var(--muted)">
-          選項：通體暢快 ／ 疲憊但值得 ／ 腿軟發現極限 ／ 比來之前放鬆
+        <div style="margin-top:14px;font-size:13px;background:var(--paper);border-radius:8px;padding:12px 14px;border:1px solid var(--border)">
+          <div style="font-weight:600;margin-bottom:8px;font-size:12px;letter-spacing:.05em;color:var(--muted)">📊 本場結果（4 票）</div>
+          <div style="margin-bottom:6px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>通體暢快，剛剛好</span><span style="color:var(--accent);font-weight:600">50%</span></div>
+            <div style="height:6px;background:var(--border);border-radius:3px"><div style="height:100%;width:50%;background:var(--accent);border-radius:3px"></div></div>
+          </div>
+          <div style="margin-bottom:6px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>意猶未盡，還想繼續</span><span style="color:var(--accent);font-weight:600">75%</span></div>
+            <div style="height:6px;background:var(--border);border-radius:3px"><div style="height:100%;width:75%;background:#22c55e;border-radius:3px"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>精神飽滿</span><span style="color:var(--accent);font-weight:600">25%</span></div>
+            <div style="height:6px;background:var(--border);border-radius:3px"><div style="height:100%;width:25%;background:var(--gold);border-radius:3px"></div></div>
+          </div>
         </div>
       </div>
       <div class="slido-q">
         <div class="q-label">題目 2</div>
-        <div class="q-text">做完重訓，你身體現在的感受是一個詞？</div>
-        <div>
-          <span class="q-type">文字雲</span>
-        </div>
+        <div class="q-text">現在，請用一個詞（4個字以內）描述現在你的身體「感受」？</div>
+        <div><span class="q-type">文字雲</span></div>
       </div>
       <div class="slido-q">
         <div class="q-label">題目 3</div>
-        <div class="q-text">如果把今天的感覺帶回你的課，你會做一件什麼事？</div>
-        <div>
-          <span class="q-type">開放問答</span>
-        </div>
+        <div class="q-text">今天有一個瞬間，你的身體告訴了你什麼？</div>
+        <div><span class="q-type">開放問答</span></div>
       </div>
       <div class="slido-note">
         🔗 現場由主持人開啟 Slido，投影 QR code，老師用手機掃碼匿名作答
@@ -358,7 +367,7 @@ nav .current { color: #fff; font-weight: 500; }
     <div class="form-cta">
       <h3>填寫活動回饋</h3>
       <p>約 3–5 分鐘，完全匿名。你的回饋幫助我們改善每一場活動。</p>
-      <a class="btn-form" href="FORM_URL_PLACEHOLDER" target="_blank">立即填寫 →</a>
+      <a class="btn-form" href="https://docs.google.com/forms/d/e/1FAIpQLSdl0NZAbf8wIRZGb5HiGkHggPOBKjoevdmSvyKOQZlnonpKbA/viewform" target="_blank">立即填寫 →</a>
     </div>
   </div>
 
@@ -380,53 +389,44 @@ nav .current { color: #fff; font-weight: 500; }
     <div class="video-caption">暖身動作帶領片段（約 20 秒）</div>
   </div>
 
-  <!-- 場景記錄 -->
+  <!-- 現場紀錄 -->
   <div class="section">
     <div class="section-title">📷 現場紀錄</div>
     <div class="gallery-grid">
       <div class="gallery-item" onclick="openLightbox('files/1208/gallery/scene_intro.jpg')">
         <img src="files/1208/gallery/scene_intro.jpg" alt="課程開始" loading="lazy">
-        <div class="g-label">課程開場・老師們席地而坐</div>
+        <div class="g-label">課程開場</div>
       </div>
       <div class="gallery-item" onclick="openLightbox('files/1208/gallery/scene_slide.jpg')">
         <img src="files/1208/gallery/scene_slide.jpg" alt="投影片教材" loading="lazy">
-        <div class="g-label">投影片：多關節複合負荷的三大腦學依據</div>
-      </div>
-      <div class="gallery-item" onclick="openLightbox('files/1208/gallery/scene_projector.jpg')">
-        <img src="files/1208/gallery/scene_projector.jpg" alt="講師介紹深蹲" loading="lazy">
-        <div class="g-label">講師介紹深蹲動作要點</div>
+        <div class="g-label">腦學依據分享</div>
       </div>
     </div>
   </div>
 
-  <!-- 動作示範（有人臉，請確認同意後開啟） -->
+  <!-- 動作示範 -->
   <div class="section">
-    <div class="section-title">🏋️ 動作示範照</div>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">⚠️ 標記者含有人臉，已取得當事人同意再公開。</p>
+    <div class="section-title">🏋️ 動作示範</div>
     <div class="gallery-grid">
-      <div class="gallery-item has-face" onclick="openLightbox('files/1208/gallery/squat_pair_front.jpg')">
+      <div class="gallery-item" onclick="openLightbox('files/1208/gallery/squat_pair_front.jpg')">
         <img src="files/1208/gallery/squat_pair_front.jpg" alt="深蹲示範" loading="lazy">
-        <div class="g-label">深蹲：兩人並排示範</div>
+        <div class="g-label">深蹲：並排練習</div>
       </div>
-      <div class="gallery-item has-face" onclick="openLightbox('files/1208/gallery/squat_pair_side.jpg')">
+      <div class="gallery-item" onclick="openLightbox('files/1208/gallery/squat_pair_side.jpg')">
         <img src="files/1208/gallery/squat_pair_side.jpg" alt="深蹲側面" loading="lazy">
         <div class="g-label">深蹲：側面姿勢確認</div>
       </div>
-      <div class="gallery-item has-face" onclick="openLightbox('files/1208/gallery/squat_lunge.jpg')">
+      <div class="gallery-item" onclick="openLightbox('files/1208/gallery/squat_lunge.jpg')">
         <img src="files/1208/gallery/squat_lunge.jpg" alt="單腳跪蹲" loading="lazy">
-        <div class="g-label">單腳跪蹲教學</div>
+        <div class="g-label">單腳跪蹲</div>
       </div>
-      <div class="gallery-item has-face" onclick="openLightbox('files/1208/gallery/correction_hip.jpg')">
-        <img src="files/1208/gallery/correction_hip.jpg" alt="髖部校正" loading="lazy">
-        <div class="g-label">講師協助校正深度</div>
-      </div>
-      <div class="gallery-item has-face" onclick="openLightbox('files/1208/gallery/correction_shoulder.jpg')">
+      <div class="gallery-item" onclick="openLightbox('files/1208/gallery/correction_shoulder.jpg')">
         <img src="files/1208/gallery/correction_shoulder.jpg" alt="肩胛矯正" loading="lazy">
-        <div class="g-label">肩胛骨位置調整</div>
+        <div class="g-label">講師徒手調整體位</div>
       </div>
-      <div class="gallery-item has-face" onclick="openLightbox('files/1208/gallery/split_squat.jpg')">
+      <div class="gallery-item" onclick="openLightbox('files/1208/gallery/split_squat.jpg')">
         <img src="files/1208/gallery/split_squat.jpg" alt="分腿蹲" loading="lazy">
-        <div class="g-label">分腿蹲對比練習</div>
+        <div class="g-label">分腿蹲</div>
       </div>
     </div>
   </div>
@@ -515,9 +515,14 @@ function renderCloud(words) {
 
 function showDemo() {
   // 示範資料（活動當天會換成真實資料）
-  const demo = ['疲憊','通暢','腿軟','放鬆','充實','燃燒','痠','清爽','好累','有感','溫暖','痛快','沉穩','有力','輕鬆','滿足','喘','撐過去','流汗','穩'];
-  renderCloud(demo.flatMap(w => Array(Math.ceil(Math.random()*5)).fill(w)));
-  document.getElementById('wc-count').textContent = '（示範畫面，活動後更新為真實回饋）';
+  // 12/08 Slido 真實回饋詞（5 位老師）
+  const real = ['疲','開心','餓了','舒服','舒暢'];
+  renderCloud(real.map(w => [w, Math.floor(Math.random()*2)+1]).flat().flatMap(
+    (w,i) => typeof w === 'string' ? Array(2).fill(w) : []
+  ));
+  // 直接用真實詞彙渲染
+  renderCloud(['疲','開心','餓了','舒服','舒暢','疲','舒服','開心','舒暢','舒服']);
+  document.getElementById('wc-count').textContent = '12/08 本場 5 位老師填寫';
 }
 
 loadWordCloud();

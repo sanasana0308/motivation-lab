@@ -345,16 +345,6 @@ nav .current { color: #fff; font-weight: 500; }
           </div>
         </div>
       </div>
-      <div class="slido-q">
-        <div class="q-label">題目 2</div>
-        <div class="q-text">現在，請用一個詞（4個字以內）描述現在你的身體「感受」？</div>
-        <div><span class="q-type">文字雲</span></div>
-      </div>
-      <div class="slido-q">
-        <div class="q-label">題目 3</div>
-        <div class="q-text">今天有一個瞬間，你的身體告訴了你什麼？</div>
-        <div><span class="q-type">開放問答</span></div>
-      </div>
       <div class="slido-note">
         🔗 現場由主持人開啟 Slido，投影 QR code，老師用手機掃碼匿名作答
       </div>
@@ -522,7 +512,7 @@ function showDemo() {
   ));
   // 直接用真實詞彙渲染
   renderCloud(['疲','開心','餓了','舒服','舒暢','疲','舒服','開心','舒暢','舒服']);
-  document.getElementById('wc-count').textContent = '12/08 本場 5 位老師填寫';
+  document.getElementById('wc-count').textContent = '';
 }
 
 loadWordCloud();

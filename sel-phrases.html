@@ -10,27 +10,37 @@
 </head>
 <body>
 <nav><a href="index.html">激勵研究社</a><span class="sep">›</span><span class="current">語句包</span></nav>
-<div class="hero"><div class="tag">語句包</div><h1>語句包</h1><p>卡住的時候，抽一張。這些話，是參加過活動的老師寫給你的。</p></div>
+<div class="hero"><div class="tag">語句包</div><h1>語句包</h1><p>這些話來自參加過活動的老師。卡住的時候，翻一張。</p></div>
 <div class="wrap">
-<div class="draw" id="draw">按下面的按鈕，抽一句話</div>
-<div class="center"><button class="btn" id="pick">抽一張</button></div>
-<h2>全部的話</h2>
-<div class="cards" id="cards">
-<div class="pcard">慢慢來</div>
-<div class="pcard">用心再用力</div>
-<div class="pcard">保持專注和耐心，你可以辦得到的！</div>
-<div class="pcard">持之以恆</div>
-<div class="pcard">你不知道從哪裡開始沒關係，先動一下就好</div>
-<div class="pcard">想停的念頭很正常，但你有能力再撐一下</div>
-<div class="pcard">開始就是一件好事</div>
-</div>
+<div class="noprint">
+<h2 style="margin-top:0">你現在比較像哪一種？</h2>
+<div class="chips" id="sit"></div>
+<div class="flip" id="flip"><div class="flip-in"><div class="face front" id="front">選一種心情<br>或直接按「翻一張」</div><div class="face back" id="back" aria-live="polite"></div></div></div>
+<div class="center"><button class="btn" id="pick">翻一張</button></div>
+<div id="mineWrap" hidden><h2>我翻到的</h2><div class="mine" id="mine"></div></div>
 <div class="center"><button class="btn ghost" onclick="window.print()">列印成卡片</button></div>
+</div>
+<div class="printonly">
+<h2>卡住了，想停</h2><div class="cards"><div class="pcard">想停的念頭很正常。先喘一口氣，再試一下。</div><div class="pcard">不用一次做完，再做一點點就好。</div><div class="pcard">累了就慢下來，不一定要停。</div><div class="pcard">你已經撐到現在了，這很不容易。</div><div class="pcard">先問問身體：哪裡最緊？</div><div class="pcard">專心做這一下就好。</div></div>
+<h2>不知道怎麼開始</h2><div class="cards"><div class="pcard">不知道從哪裡開始沒關係，先動一下就好。</div><div class="pcard">只做第一步，其他的等一下再說。</div><div class="pcard">開始，就已經是一件好事。</div><div class="pcard">先寫一個字、畫一條線，就算開始了。</div><div class="pcard">做不好也沒關係，先做出一點點。</div></div>
+<h2>在跟別人比較</h2><div class="cards"><div class="pcard">每個人的速度不一樣，慢慢來也可以。</div><div class="pcard">先看自己的呼吸，再看別人。</div><div class="pcard">看一眼旁邊沒關係，然後回來看看自己。</div><div class="pcard">用心做，比做得快更重要。</div></div>
+<h2>做完了，鬆一口氣</h2><div class="cards"><div class="pcard">做完了，吐一口長長的氣。</div><div class="pcard">你剛剛真的有在用力。</div><div class="pcard">留一點時間，感受身體現在的樣子。</div><div class="pcard">一點一點累積，就是進步。</div></div>
+</div>
 <script>
-var cs=[].slice.call(document.querySelectorAll('.pcard')),last=-1;
-document.getElementById('pick').onclick=function(){var i;do{i=Math.floor(Math.random()*cs.length)}while(i===last&&cs.length>1);last=i;
- cs.forEach(function(c,k){c.classList.toggle('on',k===i)});document.getElementById('draw').textContent=cs[i].textContent;this.textContent='再抽一張'};
+var DECK={"卡住了，想停": ["想停的念頭很正常。先喘一口氣，再試一下。", "不用一次做完，再做一點點就好。", "累了就慢下來，不一定要停。", "你已經撐到現在了，這很不容易。", "先問問身體：哪裡最緊？", "專心做這一下就好。"], "不知道怎麼開始": ["不知道從哪裡開始沒關係，先動一下就好。", "只做第一步，其他的等一下再說。", "開始，就已經是一件好事。", "先寫一個字、畫一條線，就算開始了。", "做不好也沒關係，先做出一點點。"], "在跟別人比較": ["每個人的速度不一樣，慢慢來也可以。", "先看自己的呼吸，再看別人。", "看一眼旁邊沒關係，然後回來看看自己。", "用心做，比做得快更重要。"], "做完了，鬆一口氣": ["做完了，吐一口長長的氣。", "你剛剛真的有在用力。", "留一點時間，感受身體現在的樣子。", "一點一點累積，就是進步。"]},keys=Object.keys(DECK),cur='隨便抽',bags={},last='',seen={},busy=false;
+var sit=document.getElementById('sit');
+['隨便抽'].concat(keys).forEach(function(k){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=k;b.setAttribute('aria-pressed',k===cur?'true':'false');b.onclick=function(){cur=k;[].forEach.call(sit.children,function(c){c.setAttribute('aria-pressed',c===b?'true':'false')})};sit.appendChild(b)});
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pool(k){return k==='隨便抽'?[].concat.apply([],keys.map(function(x){return DECK[x]})):DECK[k]}
+function nextLine(k){if(!bags[k]||!bags[k].length){bags[k]=shuffle(pool(k));if(bags[k].length>1&&bags[k][bags[k].length-1]===last){bags[k].unshift(bags[k].pop())}}var q=bags[k].pop();last=q;return q}
+var flip=document.getElementById('flip'),back=document.getElementById('back'),btn=document.getElementById('pick');
+btn.onclick=function(){if(busy)return;busy=true;var q=nextLine(cur);
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var go=function(){back.textContent=q;flip.classList.add('on');btn.textContent='再翻一張';busy=false;
+  if(!seen[q]){seen[q]=1;var d=document.createElement('div');d.className='pcard';d.textContent=q;document.getElementById('mine').appendChild(d);document.getElementById('mineWrap').hidden=false}};
+ if(flip.classList.contains('on')&&!reduce){flip.classList.remove('on');setTimeout(go,650)}else{flip.classList.remove('on');setTimeout(go,30)}};
 </script>
 </div>
-<div class="foot"><a href="sel-states.html">🧭 狀態對照卡</a><a href="sel-checkin.html">🌿 30 秒身體 check-in</a></div>
-<div class="back"><a href="index.html#workshops">← 回到首頁</a></div>
+<div class="foot noprint"><a href="sel-states.html">🧭 狀態對照卡</a><a href="sel-checkin.html">🌿 30 秒身體 check-in</a></div>
+<div class="back noprint"><a href="index.html#workshops">← 回到首頁</a></div>
 </body></html>

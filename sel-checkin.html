@@ -16,28 +16,32 @@
 <div class="panel"><h3>② 身體哪裡最緊？</h3><div class="hint">選一個。</div><div class="chips" id="where"></div></div>
 <div class="panel"><h3>③ 現在幾分？</h3><div class="hint">1 是很放鬆，5 是很緊繃。</div><div class="scale" id="score"></div><div class="scale-lab"><span>很放鬆</span><span>很緊繃</span></div></div>
 <div class="panel"><h3>④ 用一個詞形容現在的身體</h3><div class="hint">4 個字以內。可以選，也可以自己寫。</div><div class="chips" id="word"></div><div style="margin-top:10px"><input class="own" id="own" maxlength="4" placeholder="自己寫"></div></div>
-<div class="result" id="res" hidden><div class="sum" id="sum"></div><div class="quote" id="quote"></div></div>
-<div class="center"><button class="btn" id="go">看我的 check-in</button> <button class="btn ghost" id="reset">重來一次</button></div>
+<div class="result" id="res" hidden><div class="sum" id="sum"></div><div class="quote" id="quote" aria-live="polite"></div></div>
+<div class="center"><button class="btn" id="go">給我一句話</button> <button class="btn ghost" id="reset">重來一次</button></div>
 <p class="lead" style="text-align:center">你的答案只留在這個畫面，不會送出去。</p>
 <script>
-var W=["頭","脖子","肩膀","背","手","肚子","腿","腳","都還好"],
+var B={"hi": ["想停的念頭很正常，先喘一口氣。", "現在有點緊，先把肩膀放下來。", "慢一點也可以，不用一次做完。", "你已經撐到現在了，先停下來喘口氣。", "先吐一口長長的氣，再決定下一步。", "身體在說它需要休息一下。"], "mid": ["不急，先做這一下就好。", "保持專注，有耐心，一點一點來。", "每個人的速度不一樣，照自己的來。", "用心做，比做得快更重要。", "先動一下就好，剩下的等一下再說。"], "lo": ["開始，就已經是一件好事。", "身體現在很舒服，記住這個感覺。", "一點一點累積，就是進步。", "卡住的時候，想一想現在這個放鬆的感覺。", "趁現在有力氣，做一件小事。"]},
+W=["頭","脖子","肩膀","背","手","肚子","腿","腳","都還好"],
 D=["通暢","疲憊","放鬆","腿軟","精神飽滿","平靜"],
-Q={hi:"想停的念頭很正常，但你有能力再撐一下",mid:"保持專注和耐心，你可以辦得到的！",lo:"開始就是一件好事"},
-st={w:null,s:null,d:null};
+st={w:null,s:null,d:null},bag={hi:[],mid:[],lo:[]},lastQ='';
 function chips(id,arr,key){var el=document.getElementById(id);arr.forEach(function(t){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=function(){st[key]=t;if(key==='d')document.getElementById('own').value='';mark(el,b)};el.appendChild(b)})}
 function mark(el,b){[].forEach.call(el.children,function(c){c.setAttribute('aria-pressed',c===b?'true':'false')})}
 chips('where',W,'w');chips('word',D,'d');
 var sc=document.getElementById('score');[1,2,3,4,5].forEach(function(n){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=function(){st.s=n;mark(sc,b)};sc.appendChild(b)});
 document.getElementById('own').oninput=function(){st.d=this.value.trim()||null;mark(document.getElementById('word'),null)};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function nextQ(band){if(!bag[band].length){bag[band]=shuffle(B[band]);if(bag[band][bag[band].length-1]===lastQ&&bag[band].length>1){bag[band].unshift(bag[band].pop())}}
+ var q=bag[band].pop();lastQ=q;return q}
+function show(sum,q){var r=document.getElementById('res');r.hidden=false;document.getElementById('sum').textContent=sum;document.getElementById('quote').textContent=q}
 document.getElementById('go').onclick=function(){
- if(!st.w||!st.s||!st.d){alert_('請先把 ② ③ ④ 都選好喔');return}
- document.getElementById('sum').textContent=st.w+'　·　'+st.s+' 分　·　'+st.d;
- document.getElementById('quote').textContent=st.s>=4?Q.hi:st.s===3?Q.mid:Q.lo;
- document.getElementById('res').hidden=false;document.getElementById('res').scrollIntoView({behavior:'smooth',block:'center'})};
-function alert_(m){var r=document.getElementById('res');r.hidden=false;document.getElementById('sum').textContent='';document.getElementById('quote').textContent=m}
-document.getElementById('reset').onclick=function(){st={w:null,s:null,d:null};document.getElementById('own').value='';['where','score','word'].forEach(function(i){mark(document.getElementById(i),null)});document.getElementById('res').hidden=true;window.scrollTo({top:0,behavior:'smooth'})};
+ if(!st.w||!st.s||!st.d){show('','請先把 ②、③、④ 都選好喔');return}
+ var band=st.s>=4?'hi':st.s===3?'mid':'lo';
+ show(st.w+'　·　'+st.s+' 分　·　'+st.d,nextQ(band));
+ this.textContent='再給我一句';
+ document.getElementById('res').scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('reset').onclick=function(){st={w:null,s:null,d:null};document.getElementById('own').value='';['where','score','word'].forEach(function(i){mark(document.getElementById(i),null)});document.getElementById('res').hidden=true;document.getElementById('go').textContent='給我一句話';window.scrollTo({top:0,behavior:'smooth'})};
 </script>
 </div>
-<div class="foot"><a href="sel-states.html">🧭 狀態對照卡</a><a href="sel-phrases.html">💬 語句包</a></div>
-<div class="back"><a href="index.html#workshops">← 回到首頁</a></div>
+<div class="foot noprint"><a href="sel-states.html">🧭 狀態對照卡</a><a href="sel-phrases.html">💬 語句包</a></div>
+<div class="back noprint"><a href="index.html#workshops">← 回到首頁</a></div>
 </body></html>

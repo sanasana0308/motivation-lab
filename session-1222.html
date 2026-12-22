@@ -146,6 +146,8 @@ nav .current { color: #fff; font-weight: 500; }
   cursor: pointer;
 }
 .gallery-item.landscape { aspect-ratio: 4/3; }
+.gallery-item.wide { aspect-ratio: 16/9; }
+.gallery-grid.two { grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); }
 .gallery-item img {
   width: 100%; height: 100%; object-fit: cover;
   transition: transform .3s;
@@ -233,6 +235,36 @@ nav .current { color: #fff; font-weight: 500; }
       </div>
       <div class="doc-action">開啟 →</div>
     </a>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📷 現場紀錄</div>
+    <div class="gallery-grid two">
+      <div class="gallery-item wide" onclick="openLightbox('files/1222/gallery/frame-lunge.jpg')">
+        <img src="files/1222/gallery/frame-lunge.jpg" alt="弓步與彈力帶上舉" loading="lazy">
+        <div class="g-label">弓步＋彈力帶上舉</div>
+      </div>
+      <div class="gallery-item wide" onclick="openLightbox('files/1222/gallery/frame-downdog.jpg')">
+        <img src="files/1222/gallery/frame-downdog.jpg" alt="全班下犬式" loading="lazy">
+        <div class="g-label">下犬式</div>
+      </div>
+      <div class="gallery-item wide" onclick="openLightbox('files/1222/gallery/frame-allfours.jpg')">
+        <img src="files/1222/gallery/frame-allfours.jpg" alt="四足跪姿轉換" loading="lazy">
+        <div class="g-label">四足跪姿</div>
+      </div>
+      <div class="gallery-item wide" onclick="openLightbox('files/1222/gallery/frame-floor.jpg')">
+        <img src="files/1222/gallery/frame-floor.jpg" alt="躺姿伸展與放鬆" loading="lazy">
+        <div class="g-label">躺姿放鬆</div>
+      </div>
+      <div class="gallery-item " onclick="openLightbox('files/1222/gallery/photo1.jpg')">
+        <img src="files/1222/gallery/photo1.jpg" alt="前彎放鬆" loading="lazy">
+        <div class="g-label">前彎放鬆</div>
+      </div>
+      <div class="gallery-item landscape" onclick="openLightbox('files/1222/gallery/photo2.jpg')">
+        <img src="files/1222/gallery/photo2.jpg" alt="寬腿前彎" loading="lazy">
+        <div class="g-label">寬腿前彎</div>
+      </div>
+    </div>
   </div>
 
 </div>
